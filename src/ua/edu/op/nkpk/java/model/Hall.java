@@ -108,4 +108,12 @@ public class Hall {
         if (rows != hall.rows) return false;
         return Objects.equals(name, hall.name);
     }
+
+    @Override
+    public int hashCode() {
+        int result = Integer.hashCode(capacity);
+        result = 31 * result + Integer.hashCode(rows);
+        result = 31 * result + (name != null ? name.hashCode() : 0);
+        return result;
+    }
 }
