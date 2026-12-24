@@ -7,9 +7,9 @@ import java.util.Objects;
  * Містить інформацію про назву, місткість залу та кількість рядів.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.0
+ * @version 1.1
  */
-public class Hall {
+public class Hall implements Cloneable {
     private String name;
     private int capacity;
     private int rows;
@@ -42,6 +42,20 @@ public class Hall {
         this.name = name;
         this.capacity = capacity;
         this.rows = rows;
+    }
+
+    /**
+     * Конструктор копіювання для створення нового об'єкта Hall на основі наявного.
+     *
+     * @param other вихідний об'єкт Hall для копіювання
+     */
+    public Hall(Hall other) {
+        if (other == null) {
+            throw new IllegalArgumentException("Hall cannot be null");
+        }
+        this.name = other.name;
+        this.capacity = other.capacity;
+        this.rows = other.rows;
     }
 
     /**
@@ -96,6 +110,24 @@ public class Hall {
      */
     public void setRows(int rows) {
         this.rows = rows;
+    }
+
+    /**
+     * Створює та повертає копію цього об'єкта Hall.
+     *
+     * @return копія об'єкта Hall
+     */
+    @Override
+    public Hall clone() {
+        try {
+            Hall copy = (Hall) super.clone();
+            copy.name = this.name;
+            copy.capacity = this.capacity;
+            copy.rows = this.rows;
+            return copy;
+        } catch (CloneNotSupportedException e) {
+            throw new AssertionError(e);
+        }
     }
 
     @Override
