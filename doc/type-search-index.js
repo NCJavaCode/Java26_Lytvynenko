@@ -1,0 +1,1 @@
+typeSearchIndex = [{"l":"All Classes and Interfaces","u":"allclasses-index.html"},{"p":"ua.edu.op.nkpk.java.service","l":"BookingService"},{"p":"ua.edu.op.nkpk.java.model","l":"Hall"},{"p":"ua.edu.op.nkpk.java.model","l":"Movie"},{"p":"ua.edu.op.nkpk.java.model","l":"Ticket"}];updateSearchResults();

@@ -1,0 +1,1 @@
+packageSearchIndex = [{"l":"All Packages","u":"allpackages-index.html"},{"l":"ua.edu.op.nkpk.java.model"},{"l":"ua.edu.op.nkpk.java.service"}];updateSearchResults();
