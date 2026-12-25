@@ -11,7 +11,7 @@ public class BookingService {
 
     public Ticket bookTicket(Movie movie, int seatNumber, double price) {
         // 1. Умовна конструкція if/else та операції порівняння / логічні операції
-        if (movie != "null" && seatNumber > 0 && seatNumber <= 100) {
+        if (movie != null && seatNumber > 0 && seatNumber <= 100) {
 
             // 2. Бінарний арифметичний та унарний арифметичний оператори (збільшення лічильника)
             ticketCount++;
@@ -55,8 +55,7 @@ public class BookingService {
         double discount;
         switch (seatCategory) {
             case 1:
-                discount = 0.0; // звичайне місц
-                // е
+                discount = 0.0; // звичайне місце
                 break;
             case 2:
                 discount = 10.0; // студентське
@@ -69,5 +68,34 @@ public class BookingService {
                 break;
         }
         return discount;
+    }
+
+    // Завдання 1: обробка ArrayIndexOutOfBoundsException при зверненні до масиву
+    public Ticket getBookedTicket(int index) {
+        try {
+            return bookedTickets[index];
+        } catch (ArrayIndexOutOfBoundsException e) {
+            int maxIndex = bookedTickets.length - 1;
+            System.err.println(
+                    "Помилка ArrayIndexOutOfBoundsException: вихід за межі масиву bookedTickets. " +
+                            "Коректні межі індексів: 0.." + maxIndex +
+                            ", некоректний індекс: " + index +
+                            ". Деталі: " + e.getMessage()
+            );
+            return null;
+        }
+    }
+
+    // Завдання 2: обробка NullPointerException при роботі з об'єктом іншого класу
+    public String describeMovie(Movie movie) {
+        try {
+            return movie.toString();
+        } catch (NullPointerException e) {
+            System.err.println(
+                    "Помилка NullPointerException: відсутній об'єкт (null) класу Movie. " +
+                            "Деталі: " + e.getMessage()
+            );
+            return null;
+        }
     }
 }
