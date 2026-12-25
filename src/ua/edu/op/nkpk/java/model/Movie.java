@@ -5,9 +5,9 @@ package ua.edu.op.nkpk.java.model;
  * Містить інформацію про назву, тривалість та жанр фільму.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.2
+ * @version 1.3
  */
-public class Movie implements Nameble {
+public class Movie implements Nameble, Priceable {
     private String className = "Movie";
     private String title;
     private int durationMinutes;
@@ -35,6 +35,11 @@ public class Movie implements Nameble {
     @Override
     public String getClassName() {
         return className;
+    }
+
+    @Override
+    public double getDisplayPrice() {
+        return durationMinutes * 1.5;
     }
 
     public String getTitle() {
