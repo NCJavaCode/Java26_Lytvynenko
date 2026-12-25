@@ -90,6 +90,33 @@ public class BookingService {
         return discount;
     }
 
+    // Статичний поліморфізм (перевантаження методу calculatePrice)
+    public double calculatePrice(double basePrice) {
+        validatePrice(basePrice);
+        return basePrice + BOOKING_FEE;
+    }
+
+    public double calculatePrice(double basePrice, double discountPercent) {
+        validatePrice(basePrice);
+        if (Double.isNaN(discountPercent) || Double.isInfinite(discountPercent)
+                || discountPercent < 0 || discountPercent > 100) {
+            throw new IllegalArgumentException("Discount percent must be between 0 and 100");
+        }
+        double discountedBase = basePrice * (1.0 - discountPercent / 100.0);
+        return discountedBase + BOOKING_FEE;
+    }
+
+    public double calculatePrice(double basePrice, int seatCategory) {
+        double discountPercent = calculateDiscount(seatCategory);
+        return calculatePrice(basePrice, discountPercent);
+    }
+
+    private void validatePrice(double price) {
+        if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
+            throw new IllegalArgumentException("Price must be a valid non-negative number");
+        }
+    }
+
     // Обробка ArrayIndexOutOfBoundsException при зверненні до масиву
     public Ticket getBookedTicket(int index) {
         try {
