@@ -5,7 +5,7 @@ package ua.edu.op.nkpk.java.model;
  * Містить інформацію про фільм, місце та ціну квитка.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.0
+ * @version 1.1
  */
 public class Ticket {
     private Movie movie;
@@ -26,62 +26,41 @@ public class Ticket {
      * @param price вартість квитка
      */
     public Ticket(Movie movie, int seat, double price) {
-        this.movie = movie;
-        this.seat = seat;
-        this.price = price;
+        setMovie(movie);
+        setSeat(seat);
+        setPrice(price);
     }
 
-    /**
-     * Повертає фільм.
-     *
-     * @return об'єкт фільму
-     */
     public Movie getMovie() {
         return movie;
     }
 
-    /**
-     * Встановлює фільм.
-     *
-     * @param movie об'єкт фільму
-     */
     public void setMovie(Movie movie) {
+        if (movie == null) {
+            throw new IllegalArgumentException("Movie cannot be null");
+        }
         this.movie = movie;
     }
 
-    /**
-     * Повертає номер місця.
-     *
-     * @return номер місця
-     */
     public int getSeat() {
         return seat;
     }
 
-    /**
-     * Встановлює номер місця.
-     *
-     * @param seat номер місця
-     */
     public void setSeat(int seat) {
+        if (seat <= 0) {
+            throw new IllegalArgumentException("Seat number must be positive");
+        }
         this.seat = seat;
     }
 
-    /**
-     * Повертає вартість квитка.
-     *
-     * @return вартість квитка
-     */
     public double getPrice() {
         return price;
     }
 
-    /**
-     * Встановлює вартість квитка.
-     *
-     * @param price вартість квитка
-     */
     public void setPrice(double price) {
+        if (Double.isNaN(price) || Double.isInfinite(price) || price < 0) {
+            throw new IllegalArgumentException("Price must be a valid non-negative number");
+        }
         this.price = price;
     }
 }

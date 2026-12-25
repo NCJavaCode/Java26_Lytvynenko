@@ -7,116 +7,69 @@ import java.util.Objects;
  * Містить інформацію про назву, місткість залу та кількість рядів.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.1
+ * @version 1.2
  */
 public class Hall implements Cloneable {
     private String name;
     private int capacity;
     private int rows;
 
-    /**
-     * Конструктор за замовчуванням.
-     */
     public Hall() {
     }
 
-    /**
-     * Конструктор з параметрами для ініціалізації залу (назва та місткість).
-     *
-     * @param name назва залу
-     * @param capacity місткість залу
-     */
     public Hall(String name, int capacity) {
-        this.name = name;
-        this.capacity = capacity;
+        setName(name);
+        setCapacity(capacity);
     }
 
-    /**
-     * Конструктор з параметрами для ініціалізації залу (назва, місткість та кількість рядів).
-     *
-     * @param name назва залу
-     * @param capacity місткість залу
-     * @param rows кількість рядів у залі
-     */
     public Hall(String name, int capacity, int rows) {
-        this.name = name;
-        this.capacity = capacity;
-        this.rows = rows;
+        setName(name);
+        setCapacity(capacity);
+        setRows(rows);
     }
 
-    /**
-     * Конструктор копіювання для створення нового об'єкта Hall на основі наявного.
-     *
-     * @param other вихідний об'єкт Hall для копіювання
-     */
     public Hall(Hall other) {
         if (other == null) {
             throw new IllegalArgumentException("Hall cannot be null");
         }
-        this.name = other.name;
-        this.capacity = other.capacity;
-        this.rows = other.rows;
+        setName(other.name);
+        setCapacity(other.capacity);
+        setRows(other.rows);
     }
 
-    /**
-     * Повертає назву залу.
-     *
-     * @return назва залу
-     */
     public String getName() {
         return name;
     }
 
-    /**
-     * Встановлює назву залу.
-     *
-     * @param name нова назва залу
-     */
     public void setName(String name) {
-        this.name = name;
+        if (name == null || name.trim().isEmpty()) {
+            throw new IllegalArgumentException("Hall name cannot be null or blank");
+        }
+        this.name = name.trim();
     }
 
-    /**
-     * Повертає місткість залу.
-     *
-     * @return місткість залу
-     */
     public int getCapacity() {
         return capacity;
     }
 
-    /**
-     * Встановлює місткість залу.
-     *
-     * @param capacity нова місткість залу
-     */
     public void setCapacity(int capacity) {
+        if (capacity < 0) {
+            throw new IllegalArgumentException("Capacity cannot be negative");
+        }
         this.capacity = capacity;
     }
 
-    /**
-     * Повертає кількість рядів у залі.
-     *
-     * @return кількість рядів
-     */
     public int getRows() {
         return rows;
     }
 
-    /**
-     * Встановлює кількість рядів у залі.
-     *
-     * @param rows нова кількість рядів
-     */
     public void setRows(int rows) {
+        if (rows < 0) {
+            throw new IllegalArgumentException("Rows cannot be negative");
+        }
         this.rows = rows;
     }
 
-    /**
-     * Створює та повертає копію цього об'єкта Hall.
-     *
-     * @return копія об'єкта Hall
-     */
     @Override
     public Hall clone() {
         try {

@@ -3,29 +3,45 @@ package ua.edu.op.nkpk.java.service;
 import ua.edu.op.nkpk.java.model.Movie;
 import ua.edu.op.nkpk.java.model.Ticket;
 
+import java.util.Objects;
+
 public class BookingService {
 
+    private static final int MAX_BOOKED_TICKETS = 10;
+    private static final double BOOKING_FEE = 20.0;
+
     // Приклад масиву для демонстрації роботи циклів та пошуку
-    private Ticket[] bookedTickets = new Ticket[10];
+    private final Ticket[] bookedTickets = new Ticket[MAX_BOOKED_TICKETS];
     private int ticketCount = 0;
 
+    public int getTicketCount() {
+        return ticketCount;
+    }
+
     public Ticket bookTicket(Movie movie, int seatNumber, double price) {
-        // 1. Умовна конструкція if/else та операції порівняння / логічні операції
-        if (movie != null && seatNumber > 0 && seatNumber <= 100) {
+        if (movie != null
+                && seatNumber > 0
+                && seatNumber <= 100
+                && !Double.isNaN(price)
+                && !Double.isInfinite(price)
+                && price >= 0) {
 
-            // 2. Бінарний арифметичний та унарний арифметичний оператори (збільшення лічильника)
-            ticketCount++;
-            double finalPrice = price + 20.0; // бінарний арифметичний (+)
-
-            Ticket newTicket = new Ticket(movie, seatNumber, finalPrice);
-
-            // Зберігаємо в масив за допомогою циклу for (або пошуку вільного місця)
+            int freeIndex = -1;
             for (int i = 0; i < bookedTickets.length; i++) {
                 if (bookedTickets[i] == null) {
-                    bookedTickets[i] = newTicket;
+                    freeIndex = i;
                     break;
                 }
             }
+
+            if (freeIndex == -1) {
+                return null;
+            }
+
+            double finalPrice = price + BOOKING_FEE;
+            Ticket newTicket = new Ticket(movie, seatNumber, finalPrice);
+            bookedTickets[freeIndex] = newTicket;
+            ticketCount++;
 
             return newTicket;
         }
@@ -33,16 +49,20 @@ public class BookingService {
     }
 
     public boolean cancelBooking(Ticket ticket) {
-        // Використання циклу while для пошуку та скасування квитка
+        if (ticket == null) {
+            return false;
+        }
+
         int i = 0;
         boolean found = false;
 
         while (i < bookedTickets.length && !found) {
-            if (bookedTickets[i] == ticket) {
+            if (Objects.equals(bookedTickets[i], ticket)) {
                 bookedTickets[i] = null;
                 found = true;
-                // Унарний оператор для зменшення кількості
-                ticketCount--;
+                if (ticketCount > 0) {
+                    ticketCount--;
+                }
             }
             i++;
         }
@@ -70,7 +90,7 @@ public class BookingService {
         return discount;
     }
 
-    // Завдання 1: обробка ArrayIndexOutOfBoundsException при зверненні до масиву
+    // Обробка ArrayIndexOutOfBoundsException при зверненні до масиву
     public Ticket getBookedTicket(int index) {
         try {
             return bookedTickets[index];
@@ -86,7 +106,7 @@ public class BookingService {
         }
     }
 
-    // Завдання 2: обробка NullPointerException при роботі з об'єктом іншого класу
+    // Обробка NullPointerException при роботі з об'єктом іншого класу
     public String describeMovie(Movie movie) {
         try {
             return movie.toString();

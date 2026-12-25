@@ -5,7 +5,7 @@ package ua.edu.op.nkpk.java.model;
  * Містить інформацію про назву, тривалість та жанр фільму.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.0
+ * @version 1.1
  */
 public class Movie {
     private String title;
@@ -26,62 +26,41 @@ public class Movie {
      * @param genre жанр фільму
      */
     public Movie(String title, int durationMinutes, String genre) {
-        this.title = title;
-        this.durationMinutes = durationMinutes;
-        this.genre = genre;
+        setTitle(title);
+        setDurationMinutes(durationMinutes);
+        setGenre(genre);
     }
 
-    /**
-     * Повертає назву фільму.
-     *
-     * @return назва фільму
-     */
     public String getTitle() {
         return title;
     }
 
-    /**
-     * Встановлює нову назву фільму.
-     *
-     * @param title нова назва фільму
-     */
     public void setTitle(String title) {
-        this.title = title;
+        if (title == null || title.trim().isEmpty()) {
+            throw new IllegalArgumentException("Movie title cannot be null or blank");
+        }
+        this.title = title.trim();
     }
 
-    /**
-     * Повертає тривалість фільму у хвилинах.
-     *
-     * @return тривалість фільму
-     */
     public int getDurationMinutes() {
         return durationMinutes;
     }
 
-    /**
-     * Встановлює тривалість фільму у хвилинах.
-     *
-     * @param durationMinutes тривалість фільму
-     */
     public void setDurationMinutes(int durationMinutes) {
+        if (durationMinutes < 0) {
+            throw new IllegalArgumentException("Duration cannot be negative");
+        }
         this.durationMinutes = durationMinutes;
     }
 
-    /**
-     * Повертає жанр фільму.
-     *
-     * @return жанр фільму
-     */
     public String getGenre() {
         return genre;
     }
 
-    /**
-     * Встановлює жанр фільму.
-     *
-     * @param genre жанр фільму
-     */
     public void setGenre(String genre) {
-        this.genre = genre;
+        if (genre == null || genre.trim().isEmpty()) {
+            throw new IllegalArgumentException("Movie genre cannot be null or blank");
+        }
+        this.genre = genre.trim();
     }
 }
