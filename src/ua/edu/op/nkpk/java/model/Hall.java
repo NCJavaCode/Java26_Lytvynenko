@@ -7,9 +7,10 @@ import java.util.Objects;
  * Містить інформацію про назву, місткість залу та кількість рядів.
  *
  * @author Yelyzaveta Lytvynenko
- * @version 1.2
+ * @version 1.3
  */
-public class Hall implements Cloneable {
+public class Hall implements Cloneable, Nameble {
+    private String className = "Hall";
     private String name;
     private int capacity;
     private int rows;
@@ -35,6 +36,11 @@ public class Hall implements Cloneable {
         setName(other.name);
         setCapacity(other.capacity);
         setRows(other.rows);
+    }
+
+    @Override
+    public String getClassName() {
+        return className;
     }
 
     public String getName() {
@@ -74,6 +80,7 @@ public class Hall implements Cloneable {
     public Hall clone() {
         try {
             Hall copy = (Hall) super.clone();
+            copy.className = this.className;
             copy.name = this.name;
             copy.capacity = this.capacity;
             copy.rows = this.rows;
